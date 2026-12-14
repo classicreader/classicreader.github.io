@@ -49,6 +49,7 @@
       const k = im[el.dataset.img] ? el.dataset.img : el.dataset.img === "hero_m" && im.hero ? "hero" : ""; if (!k) return; // 휴대폰 사진이 없으면 PC 사진으로
       const u = `${API}/api/img/${k}?v=${encodeURIComponent(im[k])}`;
       if (el.tagName === "SOURCE") el.srcset = u; else el.src = u;
+      el.closest(".brandpic")?.classList.add("photo"); // 진짜 사진이 오면 브랜드 그림 꾸밈을 걷음
     });
 
     // 숫자 띠

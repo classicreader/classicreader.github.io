@@ -11,7 +11,9 @@
 <meta name="description" content="끝까지 읽는 아이로. 미금역 원서 영어도서관 — 수준에 맞는 원서를 날마다 끝까지 읽고, 퀴즈와 선생님과의 대화로 확인합니다.">
 <meta property="og:title" content="클래식리더 영어도서관 · 분당 미금">
 <meta property="og:description" content="끝까지 읽는 아이로. 미금역 원서 영어도서관">
+<meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/noto-serif-kr-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="site.css">
@@ -21,10 +23,7 @@
 
 <header class="hd" id="hd">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="클래식리더 영어도서관 처음으로">
-      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="4" fill="#1E2A3A"/><path d="M7 11q5-2 10 0v13q-5-2-10 0zM17 11q5-2 10 0v13q-5-2-10 0z" fill="none" stroke="#F7F3EA" stroke-width="1.3"/><path d="M17 11v13" stroke="#B08A4E" stroke-width="1.3"/></svg>
-      <span><b>Classic Reader</b><small>클래식리더 영어도서관</small></span>
-    </a>
+    <a class="logo" href="#top" aria-label="클래식리더 영어도서관 처음으로"><img src="img/logo-ko.svg" alt="클래식리더 영어도서관 & 아카데미" width="168" height="45"></a>
     <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">☰</button>
     <nav class="menu" id="menu" aria-label="메뉴">
       <a href="#about">소개<span>About</span></a><a href="#program">읽기 프로그램<span>Reading</span></a><a href="#library">서가<span>Library</span></a><a href="#guide">이용안내<span>Guide</span></a><a href="#news">소식<span>News</span></a><a href="#consult" class="cta">상담 예약</a>
@@ -42,8 +41,9 @@
         <p class="lead">수준에 맞는 원서를 날마다 한 권씩, 끝까지. 다 읽은 책은 퀴즈와 선생님과의 대화로 확인합니다. 미금역 원서 영어도서관 · 초등 1~6학년.</p>
         <div class="row"><a class="btn p" href="#consult">상담 예약</a><a class="btn" href="#day">하루 둘러보기 ↓</a></div>
       </div>
-      <div class="pic ph" data-ph="사진 P1">
-        <picture><source media="(max-width:720px)" srcset="img/p1m.svg" data-img="hero_m"><img data-img="hero" src="img/p1.svg" alt="서가 사이에 앉아 책을 읽는 아이" width="1200" height="800" fetchpriority="high"></picture>
+      <div class="pic brandpic" data-ph="사진 P1">
+        <picture><source media="(max-width:720px)" srcset="img/reading.webp" data-img="hero_m"><img data-img="hero" src="img/reading.webp" alt="책 더미 위에서 저마다 책을 읽는 아이들 그림" width="570" height="485" fetchpriority="high"></picture>
+        <img class="pic-emb" src="img/emblem-w.svg" alt="" width="64" height="56" aria-hidden="true">
       </div>
     </div>
   </section>
@@ -56,6 +56,15 @@
       <li><b><span id="ndays">—</span><small>회</small></b><span>한 주에 오는 날</span></li>
       <li><b>1:1</b><span>책마다 퀴즈와 대화</span></li>
     </ul>
+  </section>
+
+  <!-- 2-1. 클래식리더의 약속(2019 브랜드 규정집의 글) -->
+  <section class="promise" aria-label="클래식리더의 약속">
+    <div class="wrap rv">
+      <img src="img/emblem.svg" alt="" width="96" height="84" aria-hidden="true">
+      <blockquote><p>키가 자라는 속도가 다르듯, 언어를 받아들이는 속도도 아이마다 다릅니다. 그래서 자기 수준에 맞는 책 읽기로 영어를 자연스럽게 몸에 익힙니다.</p>
+      <footer>오랫동안 신뢰 있게, 한결같은 열정으로 — <em>Classic Reader</em></footer></blockquote>
+    </div>
   </section>
 
   <!-- 3. 세 기둥 -->
@@ -99,10 +108,10 @@
               <path d="M318 94 A130 130 0 0 1 372 150"/><path d="M372 262 A130 130 0 0 1 318 318"/><path d="M200 318 A130 130 0 0 1 148 262"/><path d="M148 150 A130 130 0 0 1 200 94"/>
             </g>
             <g text-anchor="middle">
-              <rect x="185" y="48" width="150" height="56" rx="4" fill="#FFFDF8" stroke="#1E2A3A"/><text x="260" y="72" font-size="15" font-weight="600" fill="#1E2A3A">① 책 고르기</text><text x="260" y="92" font-size="12" fill="#5A6470">수준 범위 안에서</text>
-              <rect x="345" y="177" width="160" height="56" rx="4" fill="#2F4A3E"/><text x="425" y="201" font-size="15" font-weight="600" fill="#FFFDF8">② 끝까지 읽기</text><text x="425" y="221" font-size="12" fill="#DCE5DF">혼자 또는 함께</text>
-              <rect x="185" y="306" width="150" height="56" rx="4" fill="#FFFDF8" stroke="#1E2A3A"/><text x="260" y="330" font-size="15" font-weight="600" fill="#1E2A3A">③ AR 퀴즈</text><text x="260" y="350" font-size="12" fill="#5A6470">이해를 확인</text>
-              <rect x="15" y="177" width="160" height="56" rx="4" fill="#FFFDF8" stroke="#1E2A3A"/><text x="95" y="201" font-size="15" font-weight="600" fill="#1E2A3A">④ 책 대화</text><text x="95" y="221" font-size="12" fill="#5A6470">선생님과 1:1</text>
+              <rect x="185" y="48" width="150" height="56" rx="4" fill="#FFFDF8" stroke="#25323B"/><text x="260" y="72" font-size="15" font-weight="600" fill="#25323B">① 책 고르기</text><text x="260" y="92" font-size="12" fill="#5A6470">수준 범위 안에서</text>
+              <rect x="345" y="177" width="160" height="56" rx="4" fill="#455560"/><text x="425" y="201" font-size="15" font-weight="600" fill="#FFFDF8">② 끝까지 읽기</text><text x="425" y="221" font-size="12" fill="#DDE3E7">혼자 또는 함께</text>
+              <rect x="185" y="306" width="150" height="56" rx="4" fill="#FFFDF8" stroke="#25323B"/><text x="260" y="330" font-size="15" font-weight="600" fill="#25323B">③ AR 퀴즈</text><text x="260" y="350" font-size="12" fill="#5A6470">이해를 확인</text>
+              <rect x="15" y="177" width="160" height="56" rx="4" fill="#FFFDF8" stroke="#25323B"/><text x="95" y="201" font-size="15" font-weight="600" fill="#25323B">④ 책 대화</text><text x="95" y="221" font-size="12" fill="#5A6470">선생님과 1:1</text>
               <text x="260" y="200" font-size="13" fill="#8E6A2F" font-style="italic">다음 책은</text><text x="260" y="220" font-size="13" fill="#8E6A2F" font-style="italic">퀴즈와 대화로</text>
             </g>
           </svg>
@@ -220,7 +229,7 @@
 
 <footer class="ft">
   <div class="wrap">
-    <div><b id="fname">Classic Reader</b><p class="small">클래식리더 영어도서관</p></div>
+    <div class="ft-brand"><img src="img/emblem-w.svg" alt="" width="60" height="52" aria-hidden="true"><div><b id="fname">Classic Reader</b><p class="small">클래식리더 영어도서관 & 아카데미</p></div></div>
     <div><p id="flegal" class="small"></p><p class="small"><a href="privacy.html">개인정보처리방침</a> · <a href="#guide">신고 교습비 보기</a></p></div>
   </div>
 </footer>

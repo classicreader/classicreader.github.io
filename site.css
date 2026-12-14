@@ -8,8 +8,8 @@
 @font-face{font-family:"CR En";src:url(fonts/cormorant.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap;size-adjust:112%}
 @font-face{font-family:"CR En";src:url(fonts/cormorant-italic.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap;size-adjust:112%}
 :root{
-  --paper:#F7F3EA; --card:#FFFDF8; --ink:#1E2A3A; --soft:#5A6470; --line:#E4DCCB; --tint:#EFE8D8;
-  --brass:#8E6A2F; --brass-l:#B08A4E; --forest:#2F4A3E; --forest-d:#243A31;
+  --paper:#F7F3EA; --card:#FFFDF8; --ink:#25323B; --soft:#5A6470; --line:#E4DCCB; --tint:#EFE8D8;
+  --brass:#8E6A2F; --brass-l:#B08A4E; --forest:#455560; --forest-d:#36444D; --wine:#9C0052; --wine-d:#7E0042; /* 2019 브랜드 규정: 오프그레이·와인(보조)·금색 */
   --serif:"CR Serif","Noto Serif KR","Nanum Myeongjo","AppleMyungjo","Batang",serif;
   --en:"CR En","Cormorant Garamond","Baskerville","Georgia","Times New Roman",serif;
   --ui:"CR Sans","Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
@@ -37,15 +37,15 @@ a{color:var(--forest)}
 .menu a span{display:block;font:italic 11px/1 var(--en);color:var(--brass);letter-spacing:.06em;text-align:center;margin-top:2px}
 .menu a:not(.cta)::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:1px;background:var(--brass-l);transform:scaleX(0);transition:transform .3s}
 .menu a:not(.cta):hover::after{transform:scaleX(1)}
-.menu a.cta{margin-left:10px;background:var(--forest);color:#fff;border-radius:var(--r);padding:10px 18px;font-weight:600}
-.menu a.cta:hover{background:var(--forest-d)}
+.menu a.cta{margin-left:10px;background:var(--wine);color:#fff;border-radius:var(--r);padding:10px 18px;font-weight:600}
+.menu a.cta:hover{background:var(--wine-d)}
 .burger{display:none;margin-left:auto;background:none;border:0;width:44px;height:44px;font-size:22px;color:var(--ink);cursor:pointer}
 
 /* 단추 */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 24px;border-radius:var(--r);border:1px solid var(--ink);color:var(--ink);text-decoration:none;font:600 16px var(--ui);background:transparent;cursor:pointer;transition:background .25s,color .25s}
 .btn:hover{background:var(--ink);color:var(--paper)}
-.btn.p{background:var(--forest);border-color:var(--forest);color:#fff}
-.btn.p:hover{background:var(--forest-d)}
+.btn.p{background:var(--wine);border-color:var(--wine);color:#fff}
+.btn.p:hover{background:var(--wine-d);border-color:var(--wine-d)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 
 /* 글자 */
@@ -95,7 +95,7 @@ h3{font-size:19px;line-height:1.4;margin:0 0 8px}
 .day li{position:relative;padding:0 14px;text-align:center}
 .day .ic{position:relative;width:72px;height:72px;margin:0 auto 18px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
 .day .ic svg{width:34px;height:34px;stroke:var(--ink);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.day li.key .ic{border-color:var(--forest);box-shadow:0 0 0 4px rgba(47,74,62,.08)}
+.day li.key .ic{border-color:var(--forest);box-shadow:0 0 0 4px rgba(69,85,96,.1)}
 .day b{display:block;font:600 17px var(--serif);margin-bottom:6px}
 .day span{display:block;font-size:15px;color:var(--soft);line-height:1.6}
 .day .t{font:italic 13px var(--en);color:var(--brass);letter-spacing:.1em;display:block;margin-bottom:4px}
@@ -135,18 +135,18 @@ h3{font-size:19px;line-height:1.4;margin:0 0 8px}
 .lib figure{margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r)}
 .lib figure img{width:100%;height:100%;object-fit:cover}
 .books{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
-.book{aspect-ratio:2/3;border-radius:2px 6px 6px 2px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;color:#FFFDF8;box-shadow:inset 6px 0 0 rgba(0,0,0,.14),0 8px 18px -12px rgba(30,42,58,.6);transition:transform .4s;min-width:0}
+.book{aspect-ratio:2/3;border-radius:2px 6px 6px 2px;padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between;color:#FFFDF8;box-shadow:inset 6px 0 0 rgba(0,0,0,.14),0 8px 18px -12px rgba(37,50,59,.6);transition:transform .4s;min-width:0}
 .book:hover{transform:translateY(-4px) rotate(-1deg)}
 .book>div{line-height:1.25}
 .book b{font:italic 600 15px/1.25 var(--en)}
 .book small{font-size:12px;opacity:.85}
 .book .lv{font:12px var(--ui);border-top:1px solid rgba(255,253,248,.4);padding-top:6px}
-.book:nth-child(6n+1){background:#1E2A3A}.book:nth-child(6n+2){background:#8E6A2F}.book:nth-child(6n+3){background:#2F4A3E}
+.book:nth-child(6n+1){background:#25323B}.book:nth-child(6n+2){background:#8E6A2F}.book:nth-child(6n+3){background:#9C0052}
 .book:nth-child(6n+4){background:#7A4A3A}.book:nth-child(6n+5){background:#4D6170}.book:nth-child(6n+6){background:#6B5A3A}
 
 /* 8. 리포트 예시 */
 .report{display:grid;grid-template-columns:1fr minmax(0,340px);gap:clamp(28px,5vw,72px);align-items:center}
-.phone{background:var(--ink);border-radius:36px;padding:12px;box-shadow:0 30px 60px -30px rgba(30,42,58,.55);max-width:340px;justify-self:center;width:100%}
+.phone{background:var(--ink);border-radius:36px;padding:12px;box-shadow:0 30px 60px -30px rgba(37,50,59,.55);max-width:340px;justify-self:center;width:100%}
 .screen{background:var(--card);border-radius:26px;padding:24px 20px;font-size:14px}
 .screen .ex{display:inline-block;font-size:11px;background:var(--tint);color:var(--soft);padding:2px 8px;border-radius:999px;margin-bottom:10px}
 .screen h4{font:600 18px var(--serif);margin:0 0 14px}
@@ -210,7 +210,7 @@ h3{font-size:19px;line-height:1.4;margin:0 0 8px}
 
 /* 사진 자리 표시(공개 전에만) */
 body.draft .ph{position:relative}
-body.draft .ph::before{content:attr(data-ph);position:absolute;left:10px;top:10px;z-index:2;font:12px var(--ui);background:rgba(30,42,58,.72);color:#fff;padding:2px 8px;border-radius:999px}
+body.draft .ph::before{content:attr(data-ph);position:absolute;left:10px;top:10px;z-index:2;font:12px var(--ui);background:rgba(37,50,59,.72);color:#fff;padding:2px 8px;border-radius:999px}
 
 /* 천천히 나타나기 */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
@@ -269,7 +269,7 @@ body.draft .ph::before{content:attr(data-ph);position:absolute;left:10px;top:10p
   .mbar{display:grid;grid-template-columns:1fr 1fr 1.3fr;position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,253,248,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:8px}
   .mbar a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:var(--r);text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;border:1px solid var(--line)}
   .mbar a svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
-  .mbar a.p{background:var(--forest);color:#fff;border-color:var(--forest)}
+  .mbar a.p{background:var(--wine);color:#fff;border-color:var(--wine)}
   .mbar a.off{opacity:.45;pointer-events:none}
 }
 @media (max-width:360px){
@@ -277,4 +277,27 @@ body.draft .ph::before{content:attr(data-ph);position:absolute;left:10px;top:10p
   .person figure{max-width:180px}
   .books{grid-template-columns:repeat(2,1fr)}
   .mbar a{font-size:14px;gap:4px}
+}
+
+/* ── 로고·브랜드 그림(2026-12-14, SD 「로고」·「홍보/헤더이미지」 — 2019 브랜드 규정) ── */
+.logo img{height:44px;width:auto}
+.hero .brandpic{background:#45555F;display:flex;align-items:center;justify-content:center}
+.hero .brandpic img[data-img]{object-fit:contain;padding:8% 6% 10%}
+.hero .brandpic.photo img[data-img]{object-fit:cover;padding:0}
+.hero .brandpic .pic-emb{position:absolute;left:22px;bottom:20px;width:58px;height:auto;opacity:.95;z-index:1}
+.hero .brandpic.photo .pic-emb{display:none}
+.promise{padding:clamp(40px,6vw,72px) 0;border-bottom:1px solid var(--line)}
+.promise .wrap{display:flex;align-items:center;gap:clamp(20px,4vw,48px);max-width:900px}
+.promise img{flex:none;width:clamp(72px,10vw,110px);height:auto}
+.promise blockquote{margin:0}
+.promise p{font:500 clamp(18px,2.2vw,24px)/1.65 var(--serif);color:var(--ink);margin:0 0 12px}
+.promise footer{font-size:14px;color:var(--soft)}
+.promise footer em{font:italic 600 17px var(--en);color:var(--wine)}
+.ft-brand{display:flex;align-items:center;gap:14px}
+.ft-brand img{width:56px;height:auto}
+.ft{color:#DDE3E7}
+@media (max-width:720px){
+  .logo img{height:38px}
+  .hero .brandpic{aspect-ratio:6/5!important;max-height:none!important}
+  .promise .wrap{flex-direction:column;text-align:center;gap:16px}
 }
