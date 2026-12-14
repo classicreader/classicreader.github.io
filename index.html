@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex" id="robots">
+<meta name="cr-api" content="" id="crapi"><!-- 공지·상담 창구 주소: 비우면 같은 주소, GitHub Pages로 올릴 때 deploy/pages.mjs가 채움 -->
+<meta name="theme-color" content="#F7F3EA">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-src https://map.naver.com https://map.kakao.com">
+<title>클래식리더 영어도서관 · 분당 미금</title>
+<meta name="description" content="끝까지 읽는 아이로. 미금역 원서 영어도서관 — 수준에 맞는 원서를 날마다 끝까지 읽고, 퀴즈와 선생님과의 대화로 확인합니다.">
+<meta property="og:title" content="클래식리더 영어도서관 · 분당 미금">
+<meta property="og:description" content="끝까지 읽는 아이로. 미금역 원서 영어도서관">
+<link rel="icon" href="icon.svg">
+<link rel="preload" href="fonts/pretendard-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/noto-serif-kr-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="draft">
+<div id="notready" class="notready" hidden>홈페이지 준비 중이에요 — 학원 등록번호·교습비가 채워지면 열립니다. (지금은 시험 화면 · 그림은 사진 찍기 전 임시 그림)</div>
+
+<header class="hd" id="hd">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="클래식리더 영어도서관 처음으로">
+      <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect x=".5" y=".5" width="33" height="33" rx="4" fill="#1E2A3A"/><path d="M7 11q5-2 10 0v13q-5-2-10 0zM17 11q5-2 10 0v13q-5-2-10 0z" fill="none" stroke="#F7F3EA" stroke-width="1.3"/><path d="M17 11v13" stroke="#B08A4E" stroke-width="1.3"/></svg>
+      <span><b>Classic Reader</b><small>클래식리더 영어도서관</small></span>
+    </a>
+    <button class="burger" id="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">☰</button>
+    <nav class="menu" id="menu" aria-label="메뉴">
+      <a href="#about">소개<span>About</span></a><a href="#program">읽기 프로그램<span>Reading</span></a><a href="#library">서가<span>Library</span></a><a href="#guide">이용안내<span>Guide</span></a><a href="#news">소식<span>News</span></a><a href="#consult" class="cta">상담 예약</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. 맞이 -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="txt rv">
+        <p class="eyebrow">English Library · Migeum</p>
+        <h1>끝까지 읽는<br><em>아이로.</em></h1>
+        <p class="lead">수준에 맞는 원서를 날마다 한 권씩, 끝까지. 다 읽은 책은 퀴즈와 선생님과의 대화로 확인합니다. 미금역 원서 영어도서관 · 초등 1~6학년.</p>
+        <div class="row"><a class="btn p" href="#consult">상담 예약</a><a class="btn" href="#day">하루 둘러보기 ↓</a></div>
+      </div>
+      <div class="pic ph" data-ph="사진 P1">
+        <picture><source media="(max-width:720px)" srcset="img/p1m.svg"><img src="img/p1.svg" alt="서가 사이에 앉아 책을 읽는 아이" width="1200" height="800" fetchpriority="high"></picture>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 숫자 띠 -->
+  <section class="nums" aria-label="도서관 한눈에">
+    <ul class="wrap">
+      <li><b><span id="nbooks">—</span><small>권</small></b><span>서가의 원서</span></li>
+      <li><b><span id="ncap">—</span><small>명</small></b><span>한 반 정원</span></li>
+      <li><b><span id="ndays">—</span><small>회</small></b><span>한 주에 오는 날</span></li>
+      <li><b>1:1</b><span>책마다 퀴즈와 대화</span></li>
+    </ul>
+  </section>
+
+  <!-- 3. 세 기둥 -->
+  <section id="about" class="sec">
+    <div class="wrap">
+      <div class="head rv"><p class="eyebrow">Why Classic Reader</p><h2>많이보다 깊이, 빨리보다 끝까지</h2><p>책을 좋아하는 아이는 시키지 않아도 다음 권을 찾습니다. 그 마음이 자라도록 세 가지를 지킵니다.</p></div>
+      <p class="swipe">옆으로 넘겨 보세요 →</p>
+      <div class="pillars">
+        <article class="pillar rv"><figure class="ph" data-ph="사진 P2"><img src="img/p2.svg" alt="펼친 원서를 손가락으로 따라 읽는 모습" loading="lazy" width="800" height="560"></figure><p class="no">01 — Habit</p><h3>끝까지 읽는 습관</h3><p>아이 수준에 맞는 원서를 고르고, 한 권을 끝까지 읽는 경험을 날마다 쌓습니다.</p></article>
+        <article class="pillar rv"><figure class="ph" data-ph="사진 P3"><img src="img/p3.svg" alt="선생님과 아이가 책 이야기를 나누는 모습" loading="lazy" width="800" height="560"></figure><p class="no">02 — Method</p><h3>근거 있는 지도</h3><p>수준 진단, 책을 고르는 기준, 다음 책으로 넘어가는 기준을 연구에 근거해 정했습니다.</p></article>
+        <article class="pillar rv"><figure class="ph" data-ph="사진 P4"><img src="img/p4.svg" alt="여러 아이가 조용히 책을 읽는 방" loading="lazy" width="800" height="560"></figure><p class="no">03 — Community</p><h3>따뜻한 공동체</h3><p>점수로 줄 세우지 않습니다. 아이마다 어제보다 한 걸음 자란 것을 보고, 오래 기다려 줍니다.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 하루 -->
+  <section id="day" class="sec tint">
+    <div class="wrap">
+      <div class="head rv"><p class="eyebrow">A Day at the Library</p><h2>우리 아이의 하루</h2><p>도서관에 오면 이렇게 읽습니다.</p></div>
+      <p class="swipe">옆으로 넘겨 보세요 →</p>
+      <ol class="day rv">
+        <li><div class="ic"><svg viewBox="0 0 34 34"><path d="M6 28V9l6-3v22M12 6l6 3v19M18 9l6-3 4 2v20"/></svg></div><i class="t">Step 1</i><b>책 고르기</b><span>내 수준 범위 안에서 읽고 싶은 책을 직접 골라요.</span></li>
+        <li class="key"><div class="ic"><svg viewBox="0 0 34 34"><path d="M4 9q6-3 13 0v18q-7-3-13 0zM17 9q7-3 13 0v18q-6-3-13 0z"/></svg></div><i class="t">Step 2</i><b>몰입 독서</b><span>조용한 서가에서 혼자, 또는 선생님과 함께 끝까지.</span></li>
+        <li><div class="ic"><svg viewBox="0 0 34 34"><rect x="7" y="5" width="20" height="24" rx="2"/><path d="M11 12l2 2 4-4M11 20l2 2 4-4M20 12h3M20 20h3"/></svg></div><i class="t">Step 3</i><b>AR 퀴즈</b><span>다 읽은 책은 짧은 퀴즈로 이해를 확인해요.</span></li>
+        <li><div class="ic"><svg viewBox="0 0 34 34"><path d="M5 8h16v11H11l-5 4v-4H5zM21 13h8v10h-2v4l-4-4h-6v-4"/></svg></div><i class="t">Step 4</i><b>책 대화</b><span>선생님과 줄거리·느낌·새 낱말을 나눠요.</span></li>
+        <li><div class="ic"><svg viewBox="0 0 34 34"><path d="M8 6h14l4 4v18H8zM22 6v4h4M12 16h10M12 21h7"/></svg></div><i class="t">Step 5</i><b>빌려 가기</b><span>집에서도 이어 읽고, 달마다 리포트로 받아 봐요.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. 자라는 방법 -->
+  <section id="program" class="sec">
+    <div class="wrap">
+      <div class="head rv"><p class="eyebrow">How Reading Grows</p><h2>읽기는 이렇게 자랍니다</h2><p>처음엔 수준 진단으로 맞는 책의 범위를 찾고, 그다음부터는 책 한 권이 끝날 때마다 퀴즈와 대화로 다음 책을 정합니다.</p></div>
+      <div class="grow">
+        <div class="cycle rv" role="img" aria-label="책 고르기, 끝까지 읽기, AR 퀴즈, 선생님과 책 대화가 이어지는 읽기 순환">
+          <svg viewBox="0 0 520 420" font-family="Pretendard, 'Apple SD Gothic Neo', sans-serif">
+            <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#B08A4E"/></marker></defs>
+            <circle cx="260" cy="205" r="130" fill="none" stroke="#E4DCCB" stroke-width="1.5"/>
+            <g fill="none" stroke="#B08A4E" stroke-width="1.5" marker-end="url(#ah)">
+              <path d="M318 94 A130 130 0 0 1 372 150"/><path d="M372 262 A130 130 0 0 1 318 318"/><path d="M200 318 A130 130 0 0 1 148 262"/><path d="M148 150 A130 130 0 0 1 200 94"/>
+            </g>
+            <g text-anchor="middle">
+              <rect x="185" y="48" width="150" height="56" rx="4" fill="#FFFDF8" stroke="#1E2A3A"/><text x="260" y="72" font-size="15" font-weight="600" fill="#1E2A3A">① 책 고르기</text><text x="260" y="92" font-size="12" fill="#5A6470">수준 범위 안에서</text>
+              <rect x="345" y="177" width="160" height="56" rx="4" fill="#2F4A3E"/><text x="425" y="201" font-size="15" font-weight="600" fill="#FFFDF8">② 끝까지 읽기</text><text x="425" y="221" font-size="12" fill="#DCE5DF">혼자 또는 함께</text>
+              <rect x="185" y="306" width="150" height="56" rx="4" fill="#FFFDF8" stroke="#1E2A3A"/><text x="260" y="330" font-size="15" font-weight="600" fill="#1E2A3A">③ AR 퀴즈</text><text x="260" y="350" font-size="12" fill="#5A6470">이해를 확인</text>
+              <rect x="15" y="177" width="160" height="56" rx="4" fill="#FFFDF8" stroke="#1E2A3A"/><text x="95" y="201" font-size="15" font-weight="600" fill="#1E2A3A">④ 책 대화</text><text x="95" y="221" font-size="12" fill="#5A6470">선생님과 1:1</text>
+              <text x="260" y="200" font-size="13" fill="#8E6A2F" font-style="italic">다음 책은</text><text x="260" y="220" font-size="13" fill="#8E6A2F" font-style="italic">퀴즈와 대화로</text>
+            </g>
+          </svg>
+        </div>
+        <div class="rv">
+          <ol class="ladder">
+            <li><i class="lv">01</i><div><b>그림책</b><span>그림과 함께 소리와 낱말에 익숙해지는 단계</span></div></li>
+            <li><i class="lv">02</i><div><b>리더스북</b><span>짧은 문장을 스스로 읽어 내는 단계</span></div></li>
+            <li><i class="lv">03</i><div><b>얼리 챕터북</b><span>장(chapter)으로 나뉜 첫 긴 이야기</span></div></li>
+            <li><i class="lv">04</i><div><b>챕터북</b><span>시리즈를 이어 읽으며 읽는 힘이 붙는 단계</span></div></li>
+            <li><i class="lv">05</i><div><b>소설 · 고전</b><span>긴 호흡으로 생각하며 읽는 단계</span></div></li>
+          </ol>
+          <p class="rule">퀴즈 정답률이 꾸준히 높으면 한 걸음 위의 책으로, 어려워하면 조금 쉬운 책과 선생님과의 대화로 돌아갑니다. 서두르지 않고, 아이의 속도로.</p>
+        </div>
+      </div>
+      <div class="classes" id="classes"></div>
+    </div>
+  </section>
+
+  <!-- 6. 가르치는 사람 -->
+  <section id="people" class="sec tint">
+    <div class="wrap">
+      <div class="head rv"><p class="eyebrow">Our Teachers</p><h2>가르치는 사람</h2><p>아이를 오래 기다려 주는 마음과, 근거를 묻는 엄밀함이 함께 있는 도서관입니다.</p></div>
+      <div class="people">
+        <article class="person rv"><figure class="ph" data-ph="사진 P6"><img src="img/p6a.svg" alt="원장 사진" loading="lazy" width="600" height="750"></figure>
+          <div><p class="role">Director</p><h3 id="dname">원장</h3><p id="dbio">아이 한 사람 한 사람을 존중하고 돌보는 책 읽는 공동체를 지킵니다. 성실함과 배려를 책과 함께 배웁니다.</p><span class="tag">돌봄</span><span class="tag">인성</span><span class="tag">책 읽는 공동체</span></div></article>
+        <article class="person rv"><figure class="ph" data-ph="사진 P6"><img src="img/p6b.svg" alt="부원장 사진" loading="lazy" width="600" height="750"></figure>
+          <div><p class="role">Vice Director</p><h3 id="vname">부원장</h3><p id="vbio">수준 진단, 책을 고르는 기준, 다음 책으로 넘어가는 기준과 달마다 받는 리포트를 설계했습니다.</p><span class="tag">읽기 지도 설계</span><span class="tag">수준 진단</span><span class="tag">리포트</span></div></article>
+      </div>
+      <div class="letter rv" id="letter" hidden></div>
+    </div>
+  </section>
+
+  <!-- 7. 서가 -->
+  <section id="library" class="sec">
+    <div class="wrap lib">
+      <figure class="ph rv" data-ph="사진 P8"><img src="img/p4.svg" alt="단계별로 꽂힌 원서 서가" loading="lazy" width="800" height="560"></figure>
+      <div class="rv">
+        <p class="eyebrow">The Library</p><h2>단계별 원서 서가</h2>
+        <p class="muted">그림책부터 소설까지 읽기 단계별로 꽂아 두었습니다. 같은 수준 안에서도 고를 책이 넉넉하도록 서가를 꾸준히 채우고, 집에서도 이어 읽도록 빌려 드립니다.</p>
+        <div class="books" id="books"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 리포트 -->
+  <section class="sec tint">
+    <div class="wrap report">
+      <div class="rv">
+        <p class="eyebrow">Monthly Report</p><h2>자라는 것을 눈으로 봐요</h2>
+        <ul class="ticks">
+          <li>달마다 한 장짜리 독서 리포트 — 읽은 책, 퀴즈 정답률, 지금 읽기 수준, 선생님 한마디</li>
+          <li>다른 친구와 견주는 순위는 넣지 않아요</li>
+          <li>리포트 주소는 보호자께만, 30일 동안 열려요</li>
+        </ul>
+      </div>
+      <div class="phone rv" aria-label="리포트 예시 화면">
+        <div class="screen">
+          <span class="ex">예시 화면 · 가상 자료</span>
+          <h4>11월 독서 리포트</h4>
+          <div class="kv"><div><b>12</b><span>읽은 책</span></div><div><b>88%</b><span>퀴즈 정답률</span></div><div><b>6.4</b><span>AR 점수</span></div></div>
+          <span class="muted small">이번 달 목표까지</span>
+          <div class="bar"><i></i></div>
+          <blockquote>이번 달엔 시리즈 한 권을 끝까지 읽고 다음 권을 스스로 찾았어요.</blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. 이용안내 -->
+  <section id="guide" class="sec">
+    <div class="wrap">
+      <div class="head rv"><p class="eyebrow">Guide</p><h2>이용안내</h2></div>
+      <div class="guide rv">
+        <div><h3>운영 시간</h3><p id="hours">상담 때 안내해 드려요.</p></div>
+        <div><h3>교습비</h3><div id="fee"><p>교육지원청에 신고한 교습비와 기타 경비를 준비되는 대로 여기에 게시해요.</p></div></div>
+        <div><h3>대출 · 환불 · 휴원</h3><p>책은 빌려 가서 집에서 이어 읽을 수 있어요.
+환불은 학원법이 정한 기준을 따르고, 휴원·보강은 상담 때 자세히 안내해 드려요.</p></div>
+        <div><h3>수업에 대하여</h3><p id="religion">종교와 관계없이 누구나 함께할 수 있어요.</p></div>
+      </div>
+      <div class="visit">
+        <figure class="ph rv" data-ph="사진 P7"><img src="img/p7.svg" alt="도서관 입구" loading="lazy" width="800" height="560"></figure>
+        <div class="rv"><h3>오시는 길</h3><p id="addr" class="muted">분당 미금역 근처</p><p class="muted small">미금역에서 걸어서 오실 수 있어요.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. 소식 -->
+  <section id="news" class="sec tint">
+    <div class="wrap"><div class="head rv"><p class="eyebrow">News</p><h2>도서관 소식</h2></div><div id="posts" class="posts"><p class="muted">불러오는 중…</p></div></div>
+  </section>
+
+  <!-- 11. 상담 예약 -->
+  <section id="consult" class="sec consult">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">Consultation</p><h2>첫 상담에서<br>아이의 읽기를 함께 봅니다</h2>
+        <p>남겨 주시면 하루 안에 연락드릴게요. 아이 이름은 받지 않아요 — 상담 때 여쭐게요.</p>
+        <ol class="steps3"><li><i>01</i><span>상담 예약 — 이 양식이나 전화·카카오톡으로</span></li><li><i>02</i><span>수준 진단 — 아이에게 맞는 책의 범위 찾기</span></li><li><i>03</i><span>첫 책 — 그 범위 안에서 아이가 고른 책으로 시작</span></li></ol>
+      </div>
+      <form id="cform" class="form rv" novalidate>
+        <label>보호자 성함 *<input name="parent_name" autocomplete="name" required maxlength="30"></label>
+        <label>연락처 *<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="010-0000-0000" maxlength="20"></label>
+        <label>아이 학년<select name="child_grade"><option value="">고르기</option><option>6세</option><option>7세</option><option>초1</option><option>초2</option><option>초3</option><option>초4</option><option>초5</option><option>초6</option><option>중학생</option></select></label>
+        <label>편한 시간<input name="preferred" placeholder="평일 오후 4시 이후" maxlength="60"></label>
+        <label class="wide">궁금한 점<textarea name="message" maxlength="1000" placeholder="지금까지의 영어 경험, 바라는 점을 편하게 적어 주세요"></textarea></label>
+        <input name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="chk wide"><input type="checkbox" name="agree" required> <span>상담을 위한 개인정보 수집·이용에 동의해요 (성함·연락처·학년, 상담 뒤 6개월 보관 — <a href="privacy.html">자세히</a>)</span></label>
+        <button class="btn p wide" type="submit">상담 예약 보내기</button>
+        <p id="cmsg" class="wide msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div><b id="fname">Classic Reader</b><p class="small">클래식리더 영어도서관</p></div>
+    <div><p id="flegal" class="small"></p><p class="small"><a href="privacy.html">개인정보처리방침</a> · <a href="#guide">신고 교습비 보기</a></p></div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="빠른 연락">
+  <a id="mtel" href="#consult"><svg viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg>전화</a>
+  <a id="mkakao" href="#consult"><svg viewBox="0 0 24 24"><path d="M12 4c5 0 9 3 9 7s-4 7-9 7l-4 3v-4c-3-1-5-3-5-6 0-4 4-7 9-7"/></svg>카카오톡</a>
+  <a href="#consult" class="p">상담 예약</a>
+</nav>
+<script src="site.js"></script>
+</body>
+</html>
