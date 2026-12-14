@@ -43,6 +43,14 @@
     document.body.classList.toggle("draft", !p.ready);
     if (p.ready) $("#robots").content = "index,follow";
 
+    // 사진: 관리 프로그램 「홈페이지 → 사진」에서 올린 것이 있으면 바꿔 끼움(없으면 임시 그림 그대로)
+    const im = p.images || {};
+    document.querySelectorAll("[data-img]").forEach(el => {
+      const k = im[el.dataset.img] ? el.dataset.img : el.dataset.img === "hero_m" && im.hero ? "hero" : ""; if (!k) return; // 휴대폰 사진이 없으면 PC 사진으로
+      const u = `${API}/api/img/${k}?v=${encodeURIComponent(im[k])}`;
+      if (el.tagName === "SOURCE") el.srcset = u; else el.src = u;
+    });
+
     // 숫자 띠
     count($("#nbooks"), p.books || 0);
     const caps = (p.classes || []).map(c => c.capacity).filter(Boolean);
