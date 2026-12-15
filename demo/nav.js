@@ -1,0 +1,10 @@
+/* 체험판 표시 — 화면마다 왼쪽 아래: 다른 화면으로 가기 · 처음 상태로 */
+(function(){ var me=(document.currentScript&&document.currentScript.dataset.cur)||"", L=[["index.html","체험판 안내",""],["app.html","관리 프로그램","main"],["kiosk.html","출석 키오스크","kiosk"],["parent.html","학부모 화면","parent"]];
+var d=document.createElement("div"), s=document.createElement("style");
+s.textContent="#crNav{position:fixed;left:10px;bottom:10px;z-index:2147483100;font:600 13px/1.5 Pretendard,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;letter-spacing:-.02em}#crNav.ph{bottom:calc(72px + env(safe-area-inset-bottom))}#crNav>button{border:0;border-radius:999px;background:#9C0052;color:#fff;font:inherit;font-weight:800;padding:7px 14px;cursor:pointer;box-shadow:0 2px 8px rgba(37,50,59,.28)}#crNav>div{display:none;position:absolute;left:0;bottom:42px;width:220px;background:#fff;border:1px solid #E0D9CC;border-radius:12px;padding:8px;box-shadow:0 10px 28px rgba(37,50,59,.22)}#crNav.on>div{display:block}#crNav a{display:block;padding:8px 10px;border-radius:8px;color:#25323B;text-decoration:none}#crNav a:hover{background:#F5F1E9}#crNav a.me{color:#9C0052;font-weight:800}#crNav p{margin:4px 10px 8px;font-size:12px;font-weight:500;color:#66727B}#crNav a:focus-visible,#crNav button:focus-visible{outline:2px solid #25323B;outline-offset:2px}@media print{#crNav{display:none}}";
+document.head.appendChild(s); d.id="crNav";
+d.innerHTML='<div><p>학생·책 기록은 모두 지어낸 것입니다. 적은 내용은 이 기기에만 남고 날이 바뀌면 처음으로 돌아갑니다.</p>'+L.map(function(x){return '<a href="'+x[0]+'"'+(x[2]&&x[2]===me?' class="me" aria-current="page"':'')+'>'+x[1]+'</a>';}).join("")+'<a href="?reset" style="border-top:1px solid #EEE8DC;margin-top:4px">처음 상태로 되돌리기</a></div><button aria-expanded="false">체험판</button>';
+document.body.appendChild(d); var b=d.querySelector("button"); b.onclick=function(){ b.setAttribute("aria-expanded",String(d.classList.toggle("on"))); };
+document.addEventListener("click",function(e){ if(!d.contains(e.target)){ d.classList.remove("on"); b.setAttribute("aria-expanded","false"); } });
+if(me==="main") setInterval(function(){ try{ d.classList.toggle("ph",isPhoneView()); }catch(e){} },800);
+})();
