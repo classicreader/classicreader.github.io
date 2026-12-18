@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex" id="robots">
+<link rel="canonical" href="https://classicreader.github.io/"><!-- 학원 정보가 채워지면 deploy/pages.mjs가 여기에 주소 표시·구조화 정보(JSON-LD)를 넣음 -->
 <meta name="cr-api" content="https://classicreader-site.classicreader-dev.workers.dev" id="crapi"><!-- 공지·상담 창구 주소: 비우면 같은 주소, GitHub Pages로 올릴 때 deploy/pages.mjs가 채움 -->
 <meta name="theme-color" content="#F7F3EA">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://classicreader-site.classicreader-dev.workers.dev; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://classicreader-site.classicreader-dev.workers.dev; frame-src https://map.naver.com https://map.kakao.com">
@@ -202,6 +203,22 @@
   <!-- 10. 소식 -->
   <section id="news" class="sec tint">
     <div class="wrap"><div class="head rv"><p class="eyebrow">News</p><h2>도서관 소식</h2></div><div id="posts" class="posts"><p class="muted">불러오는 중…</p></div></div>
+  </section>
+
+  <!-- 10-1. 자주 묻는 질문 — 글자 그대로 페이지에 있어야 검색·AI가 읽음(자바스크립트 없이도 보임). 답은 이 페이지의 다른 곳과 같은 사실만 -->
+  <section id="faq" class="sec">
+    <div class="wrap">
+      <div class="head rv"><p class="eyebrow">FAQ</p><h2>자주 묻는 질문</h2></div>
+      <div class="faq rv">
+        <details><summary>클래식리더 영어도서관은 어디에 있나요?</summary><p>경기도 성남시 분당구 미금역 근처에 있는 원서 영어도서관이에요. 미금역에서 걸어서 오실 수 있어요. 정확한 주소는 아래 「오시는 길」에 있어요.</p></details>
+        <details><summary>몇 학년 아이가 다니나요?</summary><p>초등 1~6학년 아이들이 다녀요. 처음 오면 수준 진단으로 아이에게 맞는 책의 범위를 먼저 찾아요.</p></details>
+        <details><summary>영어도서관은 영어학원과 무엇이 다른가요?</summary><p>문법·문제 풀이 대신, 수준에 맞는 영어 원서를 날마다 한 권씩 끝까지 읽는 것이 수업의 중심이에요. 다 읽은 책은 퀴즈와 선생님과의 대화(북토킹)로 이해했는지 확인하고, 그 결과로 다음 책을 정해요.</p></details>
+        <details><summary>AR(Accelerated Reader)을 쓰나요?</summary><p>네. 책마다 AR 퀴즈로 이해도를 확인하고, 수준 진단과 퀴즈 정답률을 보고 한 걸음 위의 책으로 넘어갈지 정해요.</p></details>
+        <details><summary>어떤 책을 읽나요?</summary><p>그림책 → 리더스북 → 얼리 챕터북 → 챕터북 → 소설·고전의 다섯 단계로 원서 서가를 나눠 두었어요. 책은 빌려 가서 집에서 이어 읽을 수도 있어요.</p></details>
+        <details><summary>아이가 어떻게 자라는지 알 수 있나요?</summary><p>달마다 한 장짜리 독서 리포트를 보호자께 보내 드려요. 읽은 책, 퀴즈 정답률, 지금 읽기 수준, 선생님 한마디를 담고, 다른 친구와 견주는 순위는 넣지 않아요.</p></details>
+        <details><summary>상담은 어떻게 받나요?</summary><p>이 페이지 아래 「상담 예약」에서 신청하시면 연락드려요. 첫 상담에서 아이의 읽기를 함께 봐요.</p></details>
+      </div>
+    </div>
   </section>
 
   <!-- 11. 상담 예약 -->
