@@ -23,6 +23,7 @@ function pack(o){ var t=JSON.stringify(o), rw=[["JSON"]]; for(var i=0;i<t.length
 var REAL=window.fetch?window.fetch.bind(window):null;
 var res=function(txt,js){ return Promise.resolve({ok:true,status:200,text:function(){return Promise.resolve(txt!=null?txt:JSON.stringify(js));},json:function(){return Promise.resolve(js===undefined?null:js);}}); };
 window.fetch=function(u,o){ u=String((u&&u.url)||u||"");
+  if(/^https:\/\/www\.googleapis\.com\/(upload\/)?drive\/v3\//.test(u)) return REAL(u,o);   /* 서식함(docs.js)만: 사용자가 이은 자기 구글 드라이브 */
   if(u.indexOf("demo.invalid")<0){ if(/^https?:/.test(u)&&u.indexOf(location.origin)!==0) return Promise.reject(new Error("체험판은 바깥과 연결하지 않습니다")); return REAL(u,o); }
   var b=null; try{ b=o&&o.body?JSON.parse(o.body):null; }catch(e){}
   if(o&&String(o.method||"").toUpperCase()==="POST"){ if(!b||b.action||!b.store) return res("OK"); return res("OK:"+put(b.store,b.rows||[])); }

@@ -1,0 +1,8 @@
+/* 클래식리더 체험판 — 인터넷이 끊겨도 열리게: 늘 새것을 먼저 받고, 끊겼을 때만 이 기기에 둔 사본으로 엶 */
+var C="crdemo-v1", L=["app.html","cr.css","seed.js","pay.js","msg.js","office.js","docs.js","rules-core.js","rules-edit.js","rules.js","soft.js","cr.js","nav.js","img/logo-ko.svg","img/emblem.svg","img/icon.svg","img/u-form.webp","img/u-today.webp"];
+self.addEventListener("install",function(e){ e.waitUntil(caches.open(C).then(function(c){return c.addAll(L);}).then(function(){return self.skipWaiting();})); });
+self.addEventListener("activate",function(e){ e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x.indexOf("crdemo-")===0&&x!==C;}).map(function(x){return caches.delete(x);}));}).then(function(){return self.clients.claim();})); });
+self.addEventListener("fetch",function(e){ var r=e.request, u=new URL(r.url), mine=u.origin===location.origin; if(r.method!=="GET"||!(mine||u.hostname==="cdn.jsdelivr.net")) return;
+  var key=mine?u.origin+u.pathname:r.url, old=function(){return caches.match(key).then(function(x){return x||Promise.reject(new Error("없음"));});};
+  if(!mine){ e.respondWith(caches.match(key).then(function(x){ return x||fetch(r).then(function(n){ if(n.ok||n.type==="opaque"){ var c=n.clone(); caches.open(C).then(function(k){k.put(key,c);}); } return n; }); })); return; }
+  e.respondWith(new Promise(function(ok,no){ var t=setTimeout(function(){ old().then(ok,function(){}); },6000); fetch(r).then(function(n){ clearTimeout(t); if(n.ok&&n.status===200){ var c=n.clone(); caches.open(C).then(function(k){k.put(key,c);}); } ok(n); },function(x){ clearTimeout(t); old().then(ok,function(){no(x);}); }); })); });
