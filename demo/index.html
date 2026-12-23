@@ -3,21 +3,38 @@
 <title>클래식리더 관리 프로그램 체험판</title><link rel="icon" href="img/icon.svg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#F4F1EA;color:#25323B;font:16px/1.65 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;word-break:keep-all}
-header{background:#455560;color:#fff;padding:44px 20px 40px}main,header>div{max-width:880px;margin:0 auto}
-header img{width:76px;height:auto;display:block;margin-bottom:18px}h1{font-size:clamp(25px,5.4vw,36px);line-height:1.3;margin:0 0 10px;letter-spacing:-.04em;text-wrap:balance}header p{margin:0 0 22px;max-width:36em;color:#E6EAEC}
-.go{display:inline-block;background:#9C0052;color:#fff;text-decoration:none;font-weight:800;padding:13px 24px;border-radius:10px}.go:hover{background:#85003F}
-main{padding:30px 20px 60px}h2{font-size:19px;margin:30px 0 12px;letter-spacing:-.03em}h2:first-child{margin-top:0}
-.s{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))}.s a{display:block;background:#fff;border:1px solid #E3DCCF;border-radius:14px;padding:18px 20px;color:inherit;text-decoration:none}.s a:hover{border-color:#9C0052}.s b{font-size:17px}.s span{display:block;color:#5A6670;font-size:14.5px;margin-top:4px}
-ol{margin:0;padding:0;list-style:none;counter-reset:n}li{counter-increment:n;display:flex;gap:14px;padding:13px 0;border-bottom:1px solid #DED7C9}li:before{content:counter(n);font-weight:800;color:#9C0052;min-width:16px}li b{display:block}li div{color:#4C5962;font-size:15px}li b{color:#25323B;font-size:16px}
-.note{background:#fff;border-radius:14px;padding:16px 20px;color:#4C5962;font-size:14.5px;margin-top:28px}.note p{margin:0 0 6px}.note p:last-child{margin:0}
-a:focus-visible{outline:3px solid #25323B;outline-offset:3px}
+*{box-sizing:border-box}body{margin:0;background:#FBF6EC;color:#25323B;font:17px/1.65 Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.02em;word-break:keep-all}
+header{background:#F8E9D8;overflow:hidden}header>div{display:flex;align-items:center;gap:10px 36px;min-height:360px}main,header>div{max-width:980px;margin:0 auto;padding-left:22px;padding-right:22px}
+header .tx{flex:1;min-width:0;padding:36px 0}header .lg{width:64px;height:auto;display:block;margin-bottom:16px}header .pc{width:46%;height:auto;align-self:flex-end;-webkit-mask:linear-gradient(90deg,transparent,#000 10%);mask:linear-gradient(90deg,transparent,#000 10%)}
+h1{font-size:clamp(27px,5vw,40px);line-height:1.28;margin:0 0 12px;letter-spacing:-.045em;text-wrap:balance}header p{margin:0 0 24px;color:#5A5042;max-width:30em}
+.go{display:inline-block;background:#9C0052;color:#fff;text-decoration:none;font-weight:800;font-size:18px;padding:15px 30px;border-radius:16px;box-shadow:0 12px 26px -12px rgba(156,0,82,.7);transition:transform .15s}.go:hover{background:#85003F;transform:translateY(-2px)}
+main{padding-top:36px;padding-bottom:70px}h2{font-size:23px;margin:44px 0 16px;letter-spacing:-.04em}h2:first-child{margin-top:0}
+.s{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}.s a{display:block;background:#fff;border-radius:22px;overflow:hidden;color:inherit;text-decoration:none;box-shadow:0 10px 28px -18px rgba(94,68,30,.5);transition:transform .15s}.s a:hover{transform:translateY(-4px)}.s img{display:block;width:100%;height:150px;object-fit:cover;background:#F8E9D8}.s div{padding:16px 20px 20px}.s b{font-size:19px}.s span{display:block;color:#5A5F63;font-size:15.5px;margin-top:3px}
+ol{margin:0;padding:6px 24px;list-style:none;counter-reset:n;background:#fff;border-radius:22px;box-shadow:0 10px 28px -18px rgba(94,68,30,.5)}li{counter-increment:n;display:flex;gap:16px;padding:17px 0;border-bottom:1px solid #F3EADB}li:last-child{border:0}li:before{content:counter(n);flex:none;width:32px;height:32px;border-radius:50%;background:#F3D9A0;color:#5E3805;font-weight:800;font-size:16px;display:grid;place-items:center}li b{display:block;font-size:17.5px;color:#25323B}li div{color:#565C61;font-size:15.5px}
+.note{border:2px dashed #EBD9BB;border-radius:20px;padding:18px 24px;color:#5A5042;font-size:15px;margin-top:36px}.note p{margin:0 0 6px}.note p:last-child{margin:0}
+a:focus-visible{outline:3px solid #9C0052;outline-offset:3px}
+@media(max-width:700px){header>div{flex-direction:column;align-items:stretch;min-height:0}header .tx{padding:28px 0 4px}header .pc{width:min(100%,360px);align-self:center;-webkit-mask:none;mask:none}ol{padding:4px 18px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header><div><img src="img/emblem-w.svg" alt="클래식리더"><h1>클래식리더 관리 프로그램 체험판</h1><p>출석부터 북토킹, 도서 대출, AR 레벨까지 도서관의 하루를 한 화면에서 눌러 보실 수 있습니다. 비밀번호도 설정도 필요 없습니다.</p><a class="go" href="app.html">관리 프로그램 열기</a></div></header>
+<header><div><div class="tx"><img class="lg" src="img/emblem.svg" alt="클래식리더"><h1>도서관 일이 한결 가벼워지는 관리 프로그램</h1><p>출석과 북토킹, 원비, 안내 문자, 인쇄 서식까지 한 달 일을 직접 눌러 보실 수 있어요. 비밀번호도 설정도 필요 없고, 잘못 눌러도 되돌릴 수 있어요.</p><a class="go" href="app.html">체험 시작하기</a></div><img class="pc" src="img/u-kids.webp" alt="가방을 메고 손을 흔드는 아이들 그림" width="749" height="494"></div></header>
 <main>
 <h2>함께 움직이는 화면</h2>
-<div class="s"><a href="app.html"><b>관리 프로그램</b><span>원장님·선생님이 쓰는 화면. PC와 휴대폰 모두 됩니다</span></a><a href="kiosk.html"><b>출석 키오스크</b><span>입구 태블릿에서 학생이 자기 이름을 눌러 출석합니다</span></a><a href="parent.html"><b>학부모 화면</b><span>아이가 읽은 책과 선생님 한마디를 휴대폰으로 봅니다</span></a></div>
-<h2>이 순서로 눌러 보세요</h2>
+<div class="s"><a href="app.html"><img src="img/u-today.webp" alt="" loading="lazy"><div><b>관리 프로그램</b><span>원장님·선생님이 쓰는 화면. PC와 휴대폰 모두 됩니다</span></div></a><a href="kiosk.html"><img src="img/u-talk.webp" alt="" loading="lazy"><div><b>출석 키오스크</b><span>입구 태블릿에서 학생이 자기 이름을 눌러 출석합니다</span></div></a><a href="parent.html"><img src="img/u-msg.webp" alt="" loading="lazy"><div><b>학부모 화면</b><span>아이가 읽은 책과 선생님 한마디를 휴대폰으로 봅니다</span></div></a></div>
+<h2>컴퓨터가 익숙하지 않아도 괜찮아요</h2>
+<ol>
+<li><div><b>큰 단추로 고르기</b>「못 온다고 연락 왔어요」, 「원비를 받았어요」처럼 지금 생긴 일을 그대로 누르면 알맞은 화면이 열립니다.</div></li>
+<li><div><b>모를 때는 「무엇이든 찾기」</b>학생 이름이나 「환불」, 「보강」 같은 말을 적으면 할 일, 문구, 서식을 한 번에 찾아 줍니다.</div></li>
+<li><div><b>잘못 눌렀으면 「방금 한 일 되돌리기」</b>무엇을 적든 아래쪽에 되돌리기 단추가 나옵니다.</div></li>
+</ol>
+<h2>실장님의 한 달을 따라가 보세요</h2>
+<ol>
+<li><div><b>원비·재정에서 다음 달 청구서 만들기</b>수업 요일과 쉬는 날을 세어 원비가 나옵니다. 형제 할인과 이월도 함께 계산합니다.</div></li>
+<li><div><b>안내 문구 보내기</b>아이마다 이름, 횟수, 금액이 채워진 글이 나옵니다. 복사해서 문자나 카톡에 붙이면 됩니다.</div></li>
+<li><div><b>받은 돈 적고 밀린 원비 보기</b>나누어 낸 돈과 형제 원비를 함께 적고, 기한이 지난 분께 보낼 글을 고릅니다.</div></li>
+<li><div><b>결석 적고 보강이나 이월 정하기</b>이월로 정하면 다음 달 원비에서 한 번이 빠집니다.</div></li>
+<li><div><b>행정·서식에서 인쇄하기</b>고지서, 영수증, 등록 원서, 출석부, 휴원 안내문이 채워진 채로 나옵니다.</div></li>
+</ol>
+<h2>수업하는 날은 이 순서로</h2>
 <ol>
 <li><div><b>오늘 화면에서 출석</b>학생 이름을 누르면 출석이 됩니다. 연체된 책, 생일, 테스트할 때가 된 학생도 여기 모입니다.</div></li>
 <li><div><b>북토킹 기록</b>책과 퀴즈 점수를 고르고 한마디를 적으면, 가정에 보낼 글이 바로 만들어집니다.</div></li>

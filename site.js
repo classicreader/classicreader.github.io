@@ -23,8 +23,11 @@
   }
 
   // 숫자 세어 올라가기
-  function count(el, n) {
-    if (!n) { el.textContent = "—"; return; }
+  const NUM = { nbooks: ["권", "서가의 원서"], ncap: ["명", "한 반 정원"], ndays: ["회", "한 주에 오는 날"] };
+  function count(k, n) {
+    if (!n) return; // 숫자가 없으면 처음 적힌 사실을 그대로 둠
+    const li = $(`[data-n="${k}"]`); li.innerHTML = `<b><span id="${k}"></span><small>${NUM[k][0]}</small></b><span>${NUM[k][1]}</span>`;
+    const el = $("#" + k);
     if (calm || !("IntersectionObserver" in window)) { el.textContent = n.toLocaleString("ko-KR"); return; }
     el.textContent = "0";
     const io = new IntersectionObserver(es => {
@@ -35,6 +38,9 @@
     });
     io.observe(el);
   }
+
+  // 소식이 하나도 없으면 빈 칸을 보이지 않음(메뉴에서도 숨김)
+  const newsOff = off => { $("#news").hidden = off; menu.querySelector('a[href="#news"]').hidden = off; };
 
   const para = t => String(t || "").split(/\n\s*\n/).map(p => `<p>${esc(p.trim())}</p>`).join("");
 
@@ -53,11 +59,11 @@
     });
 
     // 숫자 띠
-    count($("#nbooks"), p.books || 0);
+    count("nbooks", p.books || 0);
     const caps = (p.classes || []).map(c => c.capacity).filter(Boolean);
-    count($("#ncap"), caps.length ? Math.max(...caps) : 0);
+    count("ncap", caps.length ? Math.max(...caps) : 0);
     const days = (p.classes || []).map(c => String(c.days).split(",").filter(Boolean).length);
-    count($("#ndays"), days.length ? Math.max(...days) : 0);
+    count("ndays", days.length ? Math.max(...days) : 0);
 
     // 반
     $("#classes").innerHTML = (p.classes || []).map(c => `<div class="cls"><b>${esc(c.name)}</b><span>${String(c.days).split(",").map(d => DAY[d]).join("·")} ${esc(c.start_time)}~${esc(c.end_time)}</span></div>`).join("");
@@ -80,14 +86,15 @@
     if (p.ready && p.fee_text) $("#fee").innerHTML = `<p class="fee">${esc(p.fee_text)}</p><p class="small" style="margin-top:8px">교육지원청에 신고한 교습비예요.</p>`;
 
     // 소식
-    $("#posts").innerHTML = (p.posts || []).map(x => `<article class="post"><time>${esc(String(x.created_at).slice(0, 10).replace(/-/g, ". "))}</time><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></article>`).join("") || `<p class="muted">새 소식이 없어요.</p>`;
+    $("#posts").innerHTML = (p.posts || []).map(x => `<article class="post"><time>${esc(String(x.created_at).slice(0, 10).replace(/-/g, ". "))}</time><h3>${esc(x.title)}</h3><p>${esc(x.body)}</p></article>`).join("") || "";
+    newsOff(!(p.posts || []).length);
 
     // 학원 광고 표시: 명칭·등록번호·교습비
     const legal = [p.academy_name, p.reg_no ? `학원 등록번호 ${p.reg_no}` : "", p.owner_name ? `대표 ${p.owner_name}` : "", p.biz_no ? `사업자등록번호 ${p.biz_no}` : "", p.address, p.phone].filter(Boolean);
     $("#flegal").textContent = legal.join(" · ");
     if (p.phone) $("#mtel").href = "tel:" + p.phone.replace(/[^\d+]/g, ""); else $("#mtel").classList.add("off");
     if (p.kakao && /^https:\/\/(pf\.kakao\.com|open\.kakao\.com)\//.test(p.kakao)) { $("#mkakao").href = p.kakao; $("#mkakao").target = "_blank"; $("#mkakao").rel = "noopener"; } else $("#mkakao").classList.add("off");
-  }).catch(() => { $("#posts").innerHTML = `<p class="muted">새 소식은 곧 올라와요.</p>`; $("#notready").hidden = false; });
+  }).catch(() => { newsOff(true); $("#notready").hidden = false; });
 
   // 상담 예약
   const f = $("#cform"), msg = $("#cmsg");

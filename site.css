@@ -215,9 +215,6 @@ h3{font-size:19px;line-height:1.4;margin:0 0 8px}
 .mbar{display:none}
 
 /* 사진 자리 표시(공개 전에만) */
-body.draft .ph{position:relative}
-body.draft .ph::before{content:attr(data-ph);position:absolute;left:10px;top:10px;z-index:2;font:12px var(--ui);background:rgba(37,50,59,.72);color:#fff;padding:2px 8px;border-radius:999px}
-
 /* 천천히 나타나기 */
 .rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
@@ -307,3 +304,14 @@ body.draft .ph::before{content:attr(data-ph);position:absolute;left:10px;top:10p
   .hero .brandpic{aspect-ratio:6/5!important;max-height:none!important}
   .promise .wrap{flex-direction:column;text-align:center;gap:16px}
 }
+
+/* 2026-12-23: 새 그림·환불 기준·빈 칸 감추기 */
+.nums li>b{white-space:nowrap}
+.menu a[hidden],#news[hidden]{display:none}
+.refund{margin-top:12px}.refund summary{cursor:pointer;font-weight:600;color:var(--ink)}
+.refund table{width:100%;border-collapse:collapse;margin:10px 0 6px;font-size:15px}
+.refund th,.refund td{text-align:left;font-weight:500;padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+.refund td{text-align:right;white-space:nowrap;padding-left:12px}
+.meet{margin:28px 0 0;border-radius:var(--r);overflow:hidden;max-width:460px}.meet img{display:block;width:100%;height:auto}
+.person figure img{object-position:60% 50%}
+.hero .brandpic.photo{background:var(--tint)}.hero .brandpic.photo::after{display:none}

@@ -2,11 +2,12 @@
    모든 이름·책 기록·상담은 지어낸 것. 날마다 「오늘」에 맞춰 이 브라우저 안에서 새로 만들고, 바깥으로 보내지 않는다. */
 (function(){
 "use strict";
-var VER="3", DAY=86400000, P=function(n){return (n<10?"0":"")+n;};
+var VER="5", DAY=86400000, P=function(n){return (n<10?"0":"")+n;};
 var ymd=function(d){return d.getFullYear()+"-"+P(d.getMonth()+1)+"-"+P(d.getDate());};
 var add=function(s,n){var d=new Date(s+"T12:00:00"); d.setDate(d.getDate()+n); return ymd(d);};
 var dow=function(s){return new Date(s+"T12:00:00").getDay();};
 var monday=function(s){return add(s,-((dow(s)+6)%7));};
+var HOL={}; ["2026-09-24","2026-09-25","2026-09-26","2026-10-03","2026-10-05","2026-10-09","2026-12-25","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-02-06","2027-02-08","2027-02-09","2027-03-01","2027-05-05","2027-05-13","2027-07-17","2027-07-29","2027-07-30","2027-07-31","2027-08-16","2027-09-14","2027-09-15","2027-09-16","2027-10-04","2027-10-09","2027-10-11","2027-12-25","2027-12-27"].forEach(function(x){HOL[x]=1;});
 var TODAY=ymd(new Date()), NOW=Date.now(), BUILD=VER+":"+TODAY;
 var seed=0; for(var i=0;i<TODAY.length;i++) seed=(seed*31+TODAY.charCodeAt(i))>>>0;
 var R=function(){ seed=(seed+0x6D2B79F5)>>>0; var t=seed; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
@@ -35,7 +36,7 @@ var BOOKS=[["Go, Dog. Go!","P. D. Eastman",1.2,.5],["Biscuit","Alyssa Satin Capu
  .map(function(b,i){ var w=Math.round(b[3]*100000/(10+b[2])*(b[3]<1?.35:1)/100)*100; return {id:"B"+P(i+1),t:b[0],a:b[1],lv:b[2],pt:b[3],w:w,n:b[2]<4?2:1}; });
 
 /* ── 학생 (이름, 성별, 나이, 시작 AR, 지금 AR, 수업 요일 묶음, 북클럽) ── */
-var PEOPLE=[["추이든","남",6,.8,1.3,0],["유하린","여",7,1.0,1.6,1],["채우주","남",7,1.1,1.5,2],["도연서","여",7,1.2,2.0,0],["마지호","남",8,1.6,2.2,1],["선우담","남",8,1.7,2.1,2],["길소율","여",8,1.9,2.7,0],["표건우","남",8,2.0,2.4,1],["명채원","여",9,2.2,3.1,2],["추시온","남",9,2.4,2.9,0],["반서아","여",9,2.3,3.0,1],["위준희","남",9,2.8,3.2,2],["예나윤","여",10,2.9,3.6,0,1],["탁민재","남",10,3.1,3.4,1],["국다온","여",10,3.0,3.9,2,1],["봉태양","남",11,3.5,4.2,0],["옥지안","여",11,3.6,4.5,1,1],["편도현","남",11,3.9,4.1,2],["하솔빈","여",12,4.2,5.0,0,1],["경하람","남",12,4.0,4.8,1],["음유나","여",12,4.6,5.4,2,1],["승윤성","남",13,5.0,5.7,0],["공리아","여",13,5.2,6.1,1,1],["빈재하","남",14,5.6,6.6,2,1]];
+var PEOPLE=[["추이든","남",7,.8,1.3,0],["유하린","여",7,1.0,1.6,1],["채우주","남",7,1.1,1.5,2],["도연서","여",7,1.2,2.0,0],["마지호","남",8,1.6,2.2,1],["선우담","남",8,1.7,2.1,2],["길소율","여",8,1.9,2.7,0],["표건우","남",8,2.0,2.4,1],["명채원","여",9,2.2,3.1,2],["추시온","남",9,2.4,2.9,0],["반서아","여",9,2.3,3.0,1],["위준희","남",9,2.8,3.2,2],["예나윤","여",10,2.9,3.6,0,1],["탁민재","남",10,3.1,3.4,1],["국다온","여",10,3.0,3.9,2,1],["봉태양","남",11,3.5,4.2,0],["옥지안","여",11,3.6,4.5,1,1],["편도현","남",11,3.9,4.1,2],["하솔빈","여",12,4.2,5.0,0,1],["경하람","남",12,4.0,4.8,1],["음유나","여",12,4.6,5.4,2,1],["승윤성","남",13,5.0,5.7,0],["공리아","여",13,5.2,6.1,1,1],["빈재하","남",14,5.6,6.6,2,1]];
 var TEL=function(i){return ["010","0000","00"+P(i+1)].join("-");};   /* 쓰이지 않는 번호 모양 */
 var SCHOOL=["미금새싹초등학교","구미가온초등학교","금곡별빛초등학교"], MS=["미금한빛중학교"];
 var PACK=[[["mon",15],["wed",15]],[["tue",15],["thu",15]],[["mon",17],["wed",17],["fri",17]],[["tue",17],["thu",17]],[["wed",16],["fri",16]],[["mon",18],["thu",18]],[["tue",18],["fri",18]],[["tue",16],["thu",16],["sat",11]]];
@@ -62,10 +63,10 @@ function make(){
     st.push({n:n,b:ban(p[2]),g:p[1],by:by,bd:by.slice(5),t:pk.length===3?"주3":"주2",e:null,p:[],grade:"AR "+e.toFixed(1),school:p[2]<7?"":(p[2]>=13?MS[0]:SCHOOL[i%3]),schoolGrade:"",schoolGradeY:"",note:"",joinDate:add(TODAY,i===1?-20:-(420+i*23)),reg:"월별",health:"",family:"",
       gd:[{r:"모",n:i===0||i===9?"추선영":p[0][0]+pick(["지현","은주","선영","혜진","수경","다혜"]),p:TEL(i===9?0:i)}],comps:[],evHist:[],demo:!!p[6],sid:"SDEMO"+P(i+1),_t:NOW});
     plan[n]=[];
-    Object.keys(weeks).forEach(function(wk,wi){ pk.forEach(function(sl){ var d=add(wk,IDX[sl[0]]); if(d<st[i].joinDate) return; var key=sl[0]+"-"+sl[1], c=weeks[wk].cells[key]=weeks[wk].cells[key]||{lv:[[],[],[]],marks:{}}; c.lv[lvOf(e)].push(n); plan[n].push([d,wk,key]);
+    Object.keys(weeks).forEach(function(wk,wi){ pk.forEach(function(sl){ var d=add(wk,IDX[sl[0]]); if(d<st[i].joinDate) return; var key=sl[0]+"-"+sl[1], c=weeks[wk].cells[key]=weeks[wk].cells[key]||{lv:[[],[],[]],marks:{}}; c.lv[lvOf(e)].push(n); if(HOL[d]){ (weeks[wk].off=weeks[wk].off||{})[sl[0]]=1; return; } plan[n].push([d,wk,key]);
       if(d<TODAY){ var ab=R()<.08; if(gone[n]&&d>add(TODAY,-gone[n])) ab=true; if(lost[n]&&d>add(TODAY,-9)) ab=true; if(!gone[n]&&!lost[n]&&d>add(TODAY,-8)) ab=false;
         c.marks[n]={s:ab?"결석":"출석",k:"정규",m:ab?pick(["감기","가족여행","학교 행사","병원"]):"",t:NOW,by:""}; } }); });
-    if(p[6]) Object.keys(weeks).forEach(function(wk){ var d=add(wk,5),c=weeks[wk].cells["sat-13"]=weeks[wk].cells["sat-13"]||{lv:[[],[],[]],marks:{}}; c.lv[lvOf(e)].push(n); if(d<TODAY) c.marks[n]={s:R()<.9?"출석":"결석",k:"정규",m:"",t:NOW,by:""}; });
+    if(p[6]) Object.keys(weeks).forEach(function(wk){ var d=add(wk,5),c=weeks[wk].cells["sat-13"]=weeks[wk].cells["sat-13"]||{lv:[[],[],[]],marks:{}}; c.lv[lvOf(e)].push(n); if(d<TODAY&&!HOL[d]) c.marks[n]={s:R()<.9?"출석":"결석",k:"정규",m:"",t:NOW,by:""}; });
     acc[n]=plan[n].filter(function(x){ return x[0]>last[n]&&x[0]<TODAY&&weeks[x[1]].cells[x[2]].marks[n].s==="출석"; }).length;
 
     /* 읽기 기록: 나온 날마다 책 한두 권 → AR 퀴즈 → 북토킹 */
@@ -97,7 +98,7 @@ function make(){
   /* 업무 */
   var C=function(id,n,g,ag,via,dd,memo,stt,tr){return {id:id,pid:null,name:n,phone:TEL(id==="c4"?1:39+Number(id.slice(1))),ag:ag,gen:g,via:via,memo:memo,date:add(TODAY,dd),status:stt,trial:tr?1:0,trialKind:"",trialD:tr?add(TODAY,dd+3):"",dev:"원장실",_t:NOW};};
   var work={workV:1,t:NOW,manage:{},staff:{"행정":{name:"Emma",_t:NOW},"교육":{name:"Grace, Daniel",_t:NOW}},flags:{"탁민재":{reason:"퀴즈 정답률이 60%대 — 한 단계 쉬운 책으로 자신감부터",dev:"원장실",_t:NOW}},
-    consult:{c1:C("c1","상담 문의 1 (가명 은하)","여","초3","전화",-1,"파닉스는 마쳤고 혼자 읽는 책을 못 고른다고 하심. 무료 레벨테스트 안내","",1),c2:C("c2","상담 문의 2 (가명 바다)","남","초1","소개",-3,"형이 다니고 있음. 주 2회 희망, 화·목 오후","",0),c3:C("c3","상담 문의 3 (가명 노을)","여","초5","온라인",-9,"해외 거주 2년, 현재 AR 4점대로 추정. 상위 레벨 시간 문의","추후",1),c4:C("c4","유하린","여","7세","방문",-27,"자유 독서 체험 뒤 등록","등록",1),c5:C("c5","상담 문의 4 (가명 햇살)","남","초4","전화",-14,"다른 학원 시간과 겹쳐 보류","미등록",0)},
+    consult:{c1:C("c1","상담 문의 1 (가명 은하)","여","초3","전화",-1,"파닉스는 마쳤고 혼자 읽는 책을 못 고른다고 하심. 무료 레벨테스트 안내","",1),c2:C("c2","상담 문의 2 (가명 바다)","남","초1","소개",-3,"형이 다니고 있음. 주 2회 희망, 화·목 오후","",0),c3:C("c3","상담 문의 3 (가명 노을)","여","초5","온라인",-9,"해외 거주 2년, 현재 AR 4점대로 추정. 상위 레벨 시간 문의","추후",1),c4:C("c4","유하린","여","초1","방문",-27,"자유 독서 체험 뒤 등록","등록",1),c6:C("c6","상담 문의 5 (가명 새싹)","여","7세","온라인",-2,"내년 3월 초등 입학. 그림책을 좋아함. 둘러보기 희망","",0),c5:C("c5","상담 문의 4 (가명 햇살)","남","초4","전화",-14,"다른 학원 시간과 겹쳐 보류","미등록",0)},
     routines:{r1:{id:"r1",team:"행정",text:"반납함 비우고 책 제자리에 꽂기",_t:NOW},r2:{id:"r2",team:"교육",text:"오늘 북토킹 순서 확인",_t:NOW},r3:{id:"r3",team:"공동",text:"마감 전 열람실 정리·조명 확인",_t:NOW}},rchecks:{},
     tasks:{t1:{id:"t1",team:"행정",title:"연체 도서 학부모님께 안내",owner:"Emma",kind:"단기",start:"",due:TODAY,done:false,_t:NOW},t2:{id:"t2",team:"교육",title:"AR 4점대 새 책 목록 정하기",owner:"Daniel",kind:"단기",start:"",due:add(TODAY,2),done:false,_t:NOW},t3:{id:"t3",team:"공동",title:"방학 특강 안내문 만들기",owner:"",kind:"장기",start:add(TODAY,-5),due:add(TODAY,12),done:false,_t:NOW}},
     doneLog:{},events:{e1:{id:"e1",title:"Book Talk Day — 나만의 책 소개",type:"행사",date:add(TODAY,9),end:"",time:"16:00",place:"열람실",target:"AR 2점대 이상",desc:"좋아하는 책 한 권을 골라 1분 동안 소개합니다.",prep:[{id:"p1",item:"책 소개 카드 인쇄",owner:"Emma",due:add(TODAY,5),done:false},{id:"p2",item:"발표 순서 정하기",owner:"Grace",due:add(TODAY,7),done:false}],cue:[],cautions:[],dayof:{checks:{},manual:[]},review:{},status:"준비중",alerts:[],_t:NOW},e2:{id:"e2",title:"정기 레벨테스트 주간",type:"테스트",date:add(TODAY,11),end:add(TODAY,15),time:"",place:"열람실",target:"테스트 추천 학생",desc:"",prep:[],cue:[],cautions:[],dayof:{checks:{},manual:[]},review:{},status:"준비중",alerts:[],_t:NOW},e3:{id:"e3",title:"학부모 설명회 — 집에서 읽는 10분",type:"행사",date:add(TODAY,20),end:"",time:"11:00",place:"상담실",target:"학부모",desc:"",prep:[],cue:[],cautions:[],dayof:{checks:{},manual:[]},review:{},status:"준비중",alerts:[],_t:NOW}},
