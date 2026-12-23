@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="cr-api" content="https://classicreader-site.classicreader-dev.workers.dev" id="crapi"><!-- 고친 값을 받아 오는 창구 — deploy/pages.mjs가 채움 -->
+<meta name="theme-color" content="#F7F3EA">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://classicreader-site.classicreader-dev.workers.dev; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://classicreader-site.classicreader-dev.workers.dev">
+<title>클래식리더 영어도서관 운영규정</title>
+<meta name="description" content="입학, 수업 시간표, 교습비, 보강과 환불, 책 대출, 안전에 관한 약속입니다.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="클래식리더 영어도서관 운영규정">
+<meta property="og:description" content="수업 시간표, 교습비, 보강과 환불, 책 대출, 안전에 관한 약속입니다.">
+<meta property="og:url" content="https://classicreader.github.io/rules/">
+<meta property="og:image" content="https://classicreader.github.io/img/og.jpg">
+<link rel="icon" href="../icon.svg">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="stylesheet" href="rules.css">
+</head>
+<body>
+<a class="skip" href="#body">본문으로</a>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="../"><img src="../img/logo-ko.svg" alt="클래식리더 영어도서관 & 아카데미" width="150" height="40"></a>
+  <span class="acts"><button type="button" id="copy">링크 복사</button><button type="button" id="print">인쇄</button></span>
+</div></header>
+<div id="band" class="band" hidden></div>
+<main class="wrap">
+  <div class="cover">
+    <div class="ct"><img class="em" src="../img/emblem.svg" alt="" width="92" height="80">
+      <h1><small>클래식리더 영어도서관</small>운영규정</h1>
+      <p class="lead">학생과 보호자와 도서관이 함께 책을 읽어 가기 위한 약속입니다.</p>
+      <p class="meta" id="meta"></p></div>
+    <img class="art1" src="../img/g-shelf.webp" alt="" width="880" height="660">
+  </div>
+  <div class="top">
+    <label class="find"><span class="vh">규정에서 찾기</span><input id="q" type="search" placeholder="찾을 말 (예: 보강, 환불, 간식)" autocomplete="off"></label>
+    <nav class="quick" id="quick" aria-label="자주 찾는 조항"></nav>
+  </div>
+  <div class="cols">
+    <aside><details id="tocd"><summary>차례</summary><nav id="toc" aria-label="차례"></nav></details></aside>
+    <div id="body" tabindex="-1"><p>규정을 불러오고 있습니다.</p><noscript><p>이 페이지는 자바스크립트를 켜야 보입니다. 도서관에 말씀하시면 종이로 드립니다.</p></noscript></div>
+  </div>
+</main>
+<footer><div class="wrap"><img src="../img/logo-ko.svg" alt="" width="150" height="40"><p>클래식리더 영어도서관 · <a href="../">홈페이지</a> · <a href="../privacy.html">개인정보처리방침</a></p></div></footer>
+<a href="#" class="up" id="up" hidden>맨 위로</a>
+<script src="core.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

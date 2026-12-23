@@ -190,3 +190,8 @@ html.crBig .cr{zoom:1.14}
 @media(max-width:600px){html body .header .dbar{padding:10px 14px!important;gap:8px!important}html body .header .dbar img{height:38px!important}html body .header .dbar div[title="수업시간표로 이동"]{font-size:16px!important;white-space:nowrap}html body .header .dbar button{padding:8px 10px!important;font-size:13px!important;white-space:nowrap}html body .header .dbar button svg{display:none}html body .header .dbar>div:last-child{flex-wrap:nowrap!important;gap:5px!important}}
 @media(max-width:380px){html body .header .dbar button[onclick="toggleHeader()"]{display:none!important}div:has(>button[onclick="setViewMode('pc')"])>span:first-child{display:none!important}}
 @media(max-width:600px){html body .header .dbar span[style*="52,211"]{display:none!important}}
+
+/* 위쪽 운영규정 단추 */
+html body .header .dbar button.ruleTop{background:#9C0052!important;border-color:#9C0052!important;color:#fff!important;font-weight:700}
+div:has(>button[onclick="setViewMode('pc')"])>button.ruleTop{background:#9C0052!important;color:#fff!important;border:0;border-radius:8px;font:700 12px/1.3 inherit;font-family:inherit;padding:6px 10px;cursor:pointer;white-space:nowrap}
+@media(max-width:430px){html body .header .dbar div[title="수업시간표로 이동"]{font-size:14px!important;letter-spacing:-.6px!important}html body .header .dbar button.ruleTop{padding:8px 9px!important}html body .header .dbar>div:last-child{gap:5px!important}html body .header .dbar>div:first-child{gap:8px!important}}
